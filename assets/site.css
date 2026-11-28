@@ -125,7 +125,13 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
-.wordmark span { color: var(--brand); }
+.wordmark span[aria-hidden="true"] { color: var(--brand); }
+
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
 
 .site-nav {
   display: flex;
@@ -269,15 +275,13 @@ img { display: block; max-width: 100%; }
 
 .emblem-panel::after { inset: -38% -20% auto auto; }
 
-.korai-symbol {
+.lamen-symbol {
   display: block;
   width: clamp(9rem, 20vw, 19rem);
-  aspect-ratio: 1;
-  background: var(--logo-color);
-  mask: url("embleme-korai.png") center / contain no-repeat;
+  height: auto;
 }
 
-.lab-emblem .korai-symbol { width: clamp(12rem, 25vw, 23rem); }
+.lab-emblem .lamen-symbol { width: clamp(12rem, 25vw, 23rem); }
 
 .hero-brand-lockup {
   display: grid;
@@ -299,7 +303,7 @@ img { display: block; max-width: 100%; }
 .brand-signature {
   color: var(--inverse);
   font-family: var(--display);
-  font-size: clamp(3.25rem, 7vw, 6.5rem);
+  font-size: clamp(2.6rem, 5.7vw, 5.5rem);
   line-height: .85;
   letter-spacing: -.04em;
 }
@@ -774,7 +778,7 @@ img.member-avatar { object-position: center 36%; }
   .hero, .lab-intro-inner, .applications-hero { grid-template-columns: 1fr; }
   .lab-intro h1 { font-size: clamp(4rem, 13vw, 7.5rem); }
   .emblem-panel { min-height: 0; aspect-ratio: 4 / 3; }
-  .korai-symbol, .lab-emblem .korai-symbol { width: min(38vw, 18rem); }
+  .lamen-symbol, .lab-emblem .lamen-symbol { width: min(38vw, 18rem); }
   .axis-grid { grid-template-columns: 1fr 1fr; }
   .axis-primary { grid-column: 1 / -1; }
   .section-intro, .lab-team, .lab-work-inner { grid-template-columns: 1fr; }
@@ -794,10 +798,13 @@ img.member-avatar { object-position: center 36%; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: .75rem; }
 }
 
-@media (max-width: 425px) {
+@media (max-width: 680px) {
   .site-header-inner { flex-wrap: wrap; padding-block: .9rem; gap: .9rem; }
   .site-nav { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: .65rem; font-size: .875rem; }
   .site-nav .nav-members { padding-inline: .65rem; }
+}
+
+@media (max-width: 425px) {
   .lab-intro h1 { font-size: clamp(3.4rem, 14vw, 4.25rem); }
 }
 
